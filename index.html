@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#087657">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script defer src="offline.js"></script>
+<title>Что купить? — ПотребПедия</title>
+<link rel="stylesheet" href="catalog.css">
+<header><div class="wrap bar">
+<a class="brand" href="index.html"><svg viewBox="0 0 40 42" width="38" fill="none"><path d="M12 16V10a8 8 0 0116 0v6" stroke="#087858" stroke-width="3.5"/><path d="M4 11H36L39 35Q39 40 34 40H6Q1 40 1 35Z" fill="#087858"/><path d="M12 25l6 6 11-12" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ПотребПедия</a>
+<label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="Поиск товаров и категорий" aria-label="Поиск товаров и категорий"><kbd>/</kbd></label>
+<a class="nav" aria-label="Исследования" href="ПотребПедия.html#home"><i data-i="book"></i>Исследования</a>
+<a class="nav" href="prompts.html" aria-label="Промпты"><i data-i="prompt"></i>Промпты</a>
+<button class="nav" id="favorites" aria-label="Избранное" aria-pressed="false"><i data-i="save"></i>Избранное <b id="count">0</b></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div><h1>Что купить<span>?</span></h1>
+<p>Лучшее за свои деньги. Коротко о том, что брать и почему.</p>
+<div class="meta"><i data-i="pin"></i>Москва <em></em> Цены из исследований за декабрь 2026</div></div>
+<svg class="art" viewBox="0 0 440 184" aria-hidden="true" fill="none" stroke="#103f35" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#67af93" stroke-width="1.7" stroke-dasharray="5 7" d="M1 127Q94 154 102 90C110 28 45 47 82 80S220 40 253 88S383 144 449 57"/>
+<ellipse fill="#b4dfc9" stroke="none" cx="242" cy="165" rx="119" ry="9"/>
+<g transform="rotate(-8 236 100)">
+<path fill="#ffcf65" d="M165 111L138 41C131 17 156 7 166 27L204 101Z"/>
+<path d="M143 55l12-15m-5 31 11-15m-4 32 11-15"/>
+<path fill="#fffdf6" d="M197 95l-7-52 63-13 10 76Z"/><path fill="#9bdfb9" d="M190 43l14-15 37-7 12 9Z"/>
+<path d="M205 57l33-7m-30 16 22-5"/>
+<path fill="#5bb782" d="M270 104q-32-68-5-59 6-35 24-16 12-26 24-15 14 10-1 29 17 10-2 22l-18 32Z"/><path d="M279 88l21-53m-15 37 15-10m-11-2-7-13"/>
+<path fill="#ff9067" d="M236 98C211 69 244 55 259 71Q290 55 286 96Z"/><path d="M259 72l-4-12"/>
+<path fill="#26ab7c" d="M144 93h184l-19 61q-2 9-12 9H175q-9 0-11-8Z"/>
+<rect fill="#8fe4b7" x="136" y="83" width="200" height="17" rx="7"/>
+<path stroke-width="7" d="M180 115l7 31m20-31 4 31m24-31v31m28-31-4 31m31-31-7 31"/>
+<path stroke-width="14" d="M230 91l61-57"/><path stroke="#ffcf65" stroke-width="8" d="M230 91l61-57"/><circle cx="230" cy="91" r="7" fill="#fff"/>
+</g>
+<g transform="rotate(15 335 123)"><path fill="#fff" d="M303 83h56v80l-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5Z"/><path d="M315 97h31m-31 10h19m-19 10h29"/><path stroke="#05845f" stroke-width="5" d="M320 134l7 7 15-17"/></g>
+<path fill="#ffd15f" stroke-width="2.5" d="M108 99q3 17 16 18-14 3-16 17-3-14-16-17 14-2 16-18Zm246-78q2 13 13 15-11 2-13 14-2-12-13-14 11-2 13-15Z"/>
+<path d="M123 38l-9-6m10 20-13 1m268 55 12-5m-10 18 12 3"/>
+</svg></section>
+<div class="tools"><div id="filters"></div><label class="sort"><i data-i="sort"></i><select id="order" aria-label="Сортировка"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></label></div>
+<div class="refine"><select id="mode" aria-label="Отбор товаров"><option value="">Все позиции</option><option value="picks">Короткий список</option><option value="price">С ценой</option><option value="photos">С фотографией</option><option value="warn">Есть оговорки</option></select>
+<select id="wine" aria-label="Цвет вина" hidden><option value="">Любое вино</option><option>Красное</option><option>Белое</option><option>Другое</option></select>
+<div id="status" aria-live="polite"></div></div><div id="grid"></div>
+<footer>Цены округлены. Проверьте стоимость и наличие у продавца. <a href="ПотребПедия.html#home">Все исследования →</a></footer>
+</main><button data-top aria-label="Наверх" hidden>↑</button><dialog><button class="close" aria-label="Закрыть">×</button><div id="detail"></div></dialog>
+<script src="products.js"></script><script src="extended.js"></script><script src="catalog.js"></script></html>
