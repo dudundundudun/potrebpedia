@@ -38,10 +38,32 @@
 <path fill="#ffd15f" stroke-width="2.5" d="M108 99q3 17 16 18-14 3-16 17-3-14-16-17 14-2 16-18Zm246-78q2 13 13 15-11 2-13 14-2-12-13-14 11-2 13-15Z"/>
 <path d="M123 38l-9-6m10 20-13 1m268 55 12-5m-10 18 12 3"/>
 </svg></section>
-<div class="tools"><div id="filters"></div><label class="sort"><i data-i="sort"></i><select id="order" aria-label="Сортировка"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></label></div>
+<div class="layout"><aside><nav aria-label="Категории каталога"><h2>Категории</h2><div id="filters"></div></nav></aside>
+<div class="results"><div class="tools"><select id="category" aria-label="Категории каталога"></select><label class="sort"><i data-i="sort"></i><select id="order" aria-label="Сортировка"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></label>
 <div class="refine"><select id="mode" aria-label="Отбор товаров"><option value="">Все позиции</option><option value="picks">Короткий список</option><option value="price">С ценой</option><option value="photos">С фотографией</option><option value="warn">Есть оговорки</option></select>
 <select id="wine" aria-label="Цвет вина" hidden><option value="">Любое вино</option><option>Красное</option><option>Белое</option><option>Другое</option></select>
-<div id="status" aria-live="polite"></div></div><div id="grid"></div>
+<select id="store" aria-label="Магазин"></select>
+<div id="status" aria-live="polite"></div></div></div><div id="grid"></div></div></div>
 <footer>Цены округлены. Проверьте стоимость и наличие у продавца. <a href="ПотребПедия.html#home">Все исследования →</a></footer>
 </main><button data-top aria-label="Наверх" hidden>↑</button><dialog><button class="close" aria-label="Закрыть">×</button><div id="detail"></div></dialog>
-<script src="products.js"></script><script src="extended.js"></script><script src="catalog.js"></script></html>
+<dialog id="viewer" aria-labelledby="photo-title">
+ <button class="close" aria-label="Закрыть фото" autofocus>×</button>
+ <div class="photo-stage-wrap">
+  <button class="viewer-arrow prev" id="viewer-prev" aria-label="Предыдущее фото" hidden>‹</button>
+  <div class="photo-stage"><button id="magnify" aria-label="Приблизить фото" aria-pressed="false"><img id="photo-full" alt=""></button></div>
+  <button class="viewer-arrow next" id="viewer-next" aria-label="Следующее фото" hidden>›</button>
+  <div class="viewer-counter" id="viewer-counter" hidden></div>
+ </div>
+ <div class="viewer-strip" id="viewer-strip" hidden>
+  <div class="viewer-thumbs" id="viewer-thumbs"></div>
+  <div class="viewer-sub" id="viewer-sub"></div>
+ </div>
+ <div class="photo-caption">
+  <div class="type" id="photo-type"></div>
+  <h2 id="photo-title"></h2>
+  <div id="photo-price"></div>
+  <p id="photo-note"></p>
+  <small id="photo-credit"></small>
+ </div>
+</dialog>
+<script src="products.js"></script><script src="extended.js"></script><script src="offers.js"></script><script src="catalog.js"></script></html>
