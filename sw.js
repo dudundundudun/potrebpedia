@@ -1,5 +1,5 @@
 const prefix = 'potrebpedia-' + self.registration.scope + '-';
-const cacheName = prefix + 'v3';
+const cacheName = prefix + 'v4';
 const files = [
   'index.html', 'catalog.css', 'catalog.js', 'offers.js', 'products.js', 'extended.js',
   'prompts.html', 'prompts.js', 'ПотребПедия.html', 'offline.js',

@@ -2,7 +2,7 @@
 const retailerNames = {
  'krasnoeibeloe.ru':'Красное&Белое','winelab.ru':'ВинЛаб','perekrestok.ru':'Перекрёсток',
  'online.metro-cc.ru':'METRO','5ka.ru':'Пятёрочка','lenta.com':'Лента','auchan.ru':'Ашан',
- 'wildberries.ru':'Wildberries','ozon.ru':'Ozon','magnit.ru':'Магнит','myspar.ru':'SPAR',
+ 'wildberries.ru':'Wildberries','ozon.ru':'Ozon','magnit.ru':'Магнит','myspar.ru':'Евроспар (SPAR)','spar-online.ru':'Евроспар (SPAR)',
  'market.yandex.ru':'Яндекс Маркет','lavka.yandex.ru':'Яндекс Лавка','vkusvill.ru':'ВкусВилл',
  'chizhik.club':'Чижик','amwine.ru':'Ароматный Мир','korshop.ru':'KorShop','mirlozhek.ru':'Мир ложек',
  'pro-food.su':'ProFood','molecmag.ru':'Molecularmeal','chateautamagne.ru':'Шато Тамань · производитель'
@@ -20,13 +20,355 @@ const mentionedShops={
 };
 // Цена за бутылку в конкретной сети из декабрьского обзора. Без записи показываем общий ориентир.
 const shopPrices={
- x10_3:{'Лента':[400,'по карте'],'ВинЛаб':[300,'по акции'],'Перекрёсток':[540,'по акции'],'METRO':[419,'по акции']},
- x10_4:{'Лента':[590,'по карте'],'ВинЛаб':[570,'по акции'],'Перекрёсток':[430,'по акции'],'METRO':[699,'за одну']},
- x10_5:{'ВинЛаб':[390,'по акции'],'METRO':[379,'по акции']},
- b11_1:{'ВинЛаб':[499,'по акции'],'METRO':[649,'ориентир']},
- extra8d6199ca31:{'Лента':[1850,'по карте',3],'Перекрёсток':[1400,'за коробку',3]},
- extrac465d8682e:{'Лента':[490,'по карте'],'METRO':[489,'по акции'],'Ароматный Мир':[490,'за бутылку']},
- extra0e119ff6f3:{'ВинЛаб':[390,'по акции'],'METRO':[379,'по акции']}
+ "x10_3": {
+  "Лента": [
+   400,
+   "по карте"
+  ],
+  "ВинЛаб": [
+   300,
+   "по акции"
+  ],
+  "Перекрёсток": [
+   540,
+   "по акции"
+  ],
+  "METRO": [
+   419,
+   "по акции"
+  ],
+  "Магнит": [
+   450,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   450,
+   "онлайн"
+  ]
+ },
+ "x10_4": {
+  "Лента": [
+   590,
+   "по карте"
+  ],
+  "ВинЛаб": [
+   570,
+   "по акции"
+  ],
+  "Перекрёсток": [
+   430,
+   "по акции"
+  ],
+  "METRO": [
+   699,
+   "за одну"
+  ],
+  "Евроспар (SPAR)": [
+   700,
+   "онлайн"
+  ]
+ },
+ "x10_5": {
+  "ВинЛаб": [
+   390,
+   "по акции"
+  ],
+  "METRO": [
+   379,
+   "по акции"
+  ],
+  "Евроспар (SPAR)": [
+   450,
+   "онлайн"
+  ]
+ },
+ "b11_1": {
+  "ВинЛаб": [
+   499,
+   "по акции"
+  ],
+  "METRO": [
+   649,
+   "ориентир"
+  ],
+  "Магнит": [
+   450,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   600,
+   "онлайн"
+  ]
+ },
+ "extra8d6199ca31": {
+  "Лента": [
+   1850,
+   "по карте",
+   3
+  ],
+  "Перекрёсток": [
+   1400,
+   "за коробку",
+   3
+  ]
+ },
+ "extrac465d8682e": {
+  "Лента": [
+   490,
+   "по карте"
+  ],
+  "METRO": [
+   489,
+   "по акции"
+  ],
+  "Ароматный Мир": [
+   490,
+   "за бутылку"
+  ],
+  "Евроспар (SPAR)": [
+   700,
+   "онлайн"
+  ]
+ },
+ "extra0e119ff6f3": {
+  "ВинЛаб": [
+   390,
+   "по акции"
+  ],
+  "METRO": [
+   379,
+   "по акции"
+  ],
+  "Евроспар (SPAR)": [
+   450,
+   "онлайн"
+  ]
+ },
+ "b10_4": {
+  "Евроспар (SPAR)": [
+   500,
+   "онлайн"
+  ]
+ },
+ "b11_3": {
+  "Евроспар (SPAR)": [
+   730,
+   "онлайн"
+  ]
+ },
+ "b11_4": {
+  "Евроспар (SPAR)": [
+   500,
+   "онлайн"
+  ]
+ },
+ "extrac997bd1644": {
+  "Магнит": [
+   450,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   380,
+   "онлайн"
+  ]
+ },
+ "extra76f1970389": {
+  "Магнит": [
+   700,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   700,
+   "онлайн"
+  ]
+ },
+ "extra473d9ef6cc": {
+  "Евроспар (SPAR)": [
+   200,
+   "онлайн",
+   0.187
+  ]
+ },
+ "extra066187ea54": {
+  "Евроспар (SPAR)": [
+   600,
+   "онлайн"
+  ]
+ },
+ "extra114e7b13ed": {
+  "Магнит": [
+   1100,
+   "онлайн",
+   3.0
+  ],
+  "Евроспар (SPAR)": [
+   1150,
+   "онлайн",
+   3.0
+  ]
+ },
+ "extra650b24b3c8": {
+  "Магнит": [
+   1100,
+   "онлайн",
+   3.0
+  ],
+  "Евроспар (SPAR)": [
+   1150,
+   "онлайн",
+   3.0
+  ]
+ },
+ "extraa382303bf8": {
+  "Магнит": [
+   1000,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   1200,
+   "онлайн"
+  ]
+ },
+ "extrab1af40e4d9": {
+  "Магнит": [
+   600,
+   "онлайн"
+  ]
+ },
+ "extra5f4c8432c3": {
+  "Магнит": [
+   450,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   450,
+   "онлайн"
+  ]
+ },
+ "s": {
+  "Евроспар (SPAR)": [
+   83,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_3": {
+  "Евроспар (SPAR)": [
+   95,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_5": {
+  "Магнит": [
+   165,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_7": {
+  "Магнит": [
+   110,
+   "онлайн",
+   0.45
+  ],
+  "Евроспар (SPAR)": [
+   120,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_10": {
+  "Евроспар (SPAR)": [
+   100,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_11": {
+  "Евроспар (SPAR)": [
+   90,
+   "онлайн",
+   0.5
+  ]
+ },
+ "x22_12": {
+  "Евроспар (SPAR)": [
+   100,
+   "онлайн",
+   0.4
+  ]
+ },
+ "x22_13": {
+  "Магнит": [
+   67,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_15": {
+  "Евроспар (SPAR)": [
+   55,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_18": {
+  "Магнит": [
+   258,
+   "онлайн",
+   0.5
+  ]
+ },
+ "x22_21": {
+  "Евроспар (SPAR)": [
+   100,
+   "онлайн",
+   0.45
+  ]
+ },
+ "x22_22": {
+  "Магнит": [
+   250,
+   "онлайн",
+   0.5
+  ]
+ },
+ "x22_24": {
+  "Магнит": [
+   330,
+   "онлайн",
+   0.5
+  ],
+  "Евроспар (SPAR)": [
+   140,
+   "онлайн",
+   0.4
+  ]
+ },
+ "extra22a559851b": {
+  "Магнит": [
+   80,
+   "онлайн",
+   0.45
+  ]
+ },
+ "extra6cc380585a": {
+  "Евроспар (SPAR)": [
+   120,
+   "онлайн"
+  ]
+ },
+ "extraf1221b755f": {
+  "Магнит": [
+   110,
+   "онлайн"
+  ],
+  "Евроспар (SPAR)": [
+   79,
+   "онлайн"
+  ]
+ }
 };
 const offerDetails={
  x10_2:['Для болоньезе','Мягкое Мерло не добавит лишней терпкости мясному соусу. За 600 ₽ есть смысл брать именно для деликатного рагу. Для долгого тушения дешевле Каберне.','Проверьте надпись «сухое» на бутылке.'],
@@ -43,9 +385,112 @@ const offerDetails={
  b11_3:['Для ризотто',null,'Цена по карте Ленты.'],b11_4:['Бюджетное белое',null,'Цена по карте Ленты.']
 };
 const extraLinks={
- extra129fe5ff85:'https://www.perekrestok.ru/cat/2/p/vino-di-caspico-uniqum-sauvignon-beloe-suhoe-12-750ml-4357211',
- extrad9bf7bf87c:'https://lenta.com/product/vino-merlo-kuban-zgu-rossijjsk-kr-suh-rossiya-0187l-559201/',
- x10_3:'https://www.perekrestok.ru/product/vino-fanagoria-nomernoy-rezerv-kaberne-krasnoe-suk--3195826'
+ "extra129fe5ff85": "https://www.perekrestok.ru/cat/2/p/vino-di-caspico-uniqum-sauvignon-beloe-suhoe-12-750ml-4357211",
+ "extrad9bf7bf87c": "https://lenta.com/product/vino-merlo-kuban-zgu-rossijjsk-kr-suh-rossiya-0187l-559201/",
+ "x10_3": [
+  "https://www.perekrestok.ru/product/vino-fanagoria-nomernoy-rezerv-kaberne-krasnoe-suk--3195826",
+  "https://magnit.ru/product/1000064748-vino_nr_kaberne_krasnoe_sukhoe_0_75l_fanagoriya",
+  "https://myspar.ru/catalog/vino/vino-fanagoriya-kaberne-rezerv-krasnoe-sukhoe-12-14-0-75l/"
+ ],
+ "x10_4": [
+  "https://magnit.ru/product/1000248562",
+  "https://myspar.ru/catalog/vino/vino-vysokiy-bereg-merlo-krasnoe-sukhoe-13-14-0-75l/"
+ ],
+ "x10_5": "https://myspar.ru/catalog/vino/vino-inkerman-krasnoe-sukhoe-11-13-0-75l/",
+ "b10_4": "https://myspar.ru/catalog/vino/vino-kantiani-kaberne-sovinon-merlo-krasnoe-sukhoe-12-0-75l/",
+ "b11_1": [
+  "https://magnit.ru/product/1000240358-1000240358",
+  "https://myspar.ru/catalog/vino/vino-chateau-tamagne-shardone-beloe-sukhoe-10-12-0-75l/"
+ ],
+ "b11_3": "https://myspar.ru/catalog/vino/vino-vysokiy-bereg-gryuner-veltliner-beloe-sukhoe-11-5-0-75l/",
+ "b11_4": "https://myspar.ru/catalog/vino/vino-kantiani-aligote-risling-reynskiy-beloe-sukhoe-12-0-75l/",
+ "extra0e119ff6f3": "https://myspar.ru/catalog/vino/vino-inkerman-beloe-sukhoe-10-5-12-5-0-75l/",
+ "extra6788ed1f79": "https://magnit.ru/product/1000308064-vino_di_caspico_merlo_krasnoe_sukhoe_0_75l_dvk_4",
+ "extra8a3d3e69a5": "https://magnit.ru/product/1000308065-vino_di_caspico_risling_beloe_sukhoe_0_75l_dvk_6",
+ "extrac997bd1644": [
+  "https://magnit.ru/product/8000164297-vino_nr_fanagoriya_beloe_sukhoe_0_75l_fanagoriya_",
+  "https://myspar.ru/catalog/vino/vino-shardone-fanagorii-rezerv-b-sukh-12-14-0-75l/"
+ ],
+ "extra76f1970389": [
+  "https://magnit.ru/product/8000006586-vino_vb_zelyenaya_seriya_risling_beloe_sukhoe_0_75l_k_v",
+  "https://myspar.ru/catalog/vino/vino-vysokiy-bereg-risling-beloe-sukhoe-12-0-75l/"
+ ],
+ "extrac465d8682e": [
+  "https://magnit.ru/product/1000240351",
+  "https://myspar.ru/catalog/vino/vino-shato-taman-kaberne-krasnoe-sukhoe-10-5-14-5-0-75l/"
+ ],
+ "extra473d9ef6cc": "https://myspar.ru/catalog/vino/vino-shato-taman-blan-beloe-sukhoe-10-12-0-187l/",
+ "extra066187ea54": "https://myspar.ru/catalog/vino/vino-shato-taman-natyur-vert-beloe-sukhoe-11-2-0-75l/",
+ "extra114e7b13ed": [
+  "https://magnit.ru/product/8000002745-vino_good_fish_beloe_sukhoe_3l_beg_boks_olimp",
+  "https://myspar.ru/catalog/vino/vino-stolovoe-gud-fish-beloe-sukhoe-10-12-3l/"
+ ],
+ "extra650b24b3c8": [
+  "https://magnit.ru/product/8000002746-vino_good_meat_krasnoe_sukhoe_3l_beg_boks_olimp",
+  "https://myspar.ru/catalog/vino/vino-stolovoe-gud-mit-krasnoe-sukhoe-10-12-3l/"
+ ],
+ "extra1392069e72": "https://magnit.ru/product/1000272934-vino_fleurs_de_sud_krasnoe_tamani_krasnoe_sukhoe_0_75l",
+ "extraa382303bf8": [
+  "https://magnit.ru/product/1000304423-vino_golubitskoe_estate_shardone_beloe_sukhoe_0_75l_rossiya",
+  "https://myspar.ru/catalog/vino/vino-pomeste-golubitskoe-shardone-beloe-sukhoe-13-0-75l/"
+ ],
+ "extrab1af40e4d9": [
+  "https://magnit.ru/product/8000006588-vino_shato_taman_par_la_mer_sovinon_beloe_sukh_0_75l_k_v",
+  "https://myspar.ru/catalog/vino/vino-par-la-mer-sovinon-beloe-sukhoe-11-13-0-75l/"
+ ],
+ "extra5f4c8432c3": [
+  "https://magnit.ru/product/1000064753-vino_nr_fanagoriya_krasnoe_p_sl_0_75l_fanagoriya",
+  "https://myspar.ru/catalog/vino/vino-nomernoy-rezerv-fanagoriya-krasnoe-p-sl-10-5-12-5-0-75l/"
+ ],
+ "s": [
+  "https://magnit.ru/product/3174070006-makarony_shebekinskie_spagetti_450g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-shebekinskie-spagetti-tonkie-450g/"
+ ],
+ "x22_3": [
+  "https://magnit.ru/product/1000522017-pasteroni_makaron_izd_spagetti_114_800g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-pasteroni-spagetti-450-g/"
+ ],
+ "x22_5": "https://magnit.ru/product/1000373843-la_molisana_makaronnye_izdeliya_0190002_1_spagetti_450g_polietilenovaya_upakovka_24",
+ "x22_7": [
+  "https://magnit.ru/product/1088920001-makarony_barilla_spagetti_450g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-barilla-spagetti-5-500-g/"
+ ],
+ "x22_10": [
+  "https://magnit.ru/product/3174070001-makarony-maltagliati-004-spaghetti-450g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-maltagliati-004-spagetti-450g/"
+ ],
+ "x22_11": [
+  "https://magnit.ru/product/2400009740-pasta_zara_spaghettoni_500g_makprom",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-pasta-zara-spagetti-500g/"
+ ],
+ "x22_12": [
+  "https://magnit.ru/product/1000443805-federici_makaronnye_izdeliya_spagetti_400g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-federici-spagetti-400g/"
+ ],
+ "x22_13": [
+  "https://magnit.ru/product/1000425470-makaronnye_izd_makfa_spagetti_dlinnaya_gruppa_a_450g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-makfa-spagetti-500g/"
+ ],
+ "x22_21": [
+  "https://magnit.ru/product/1000425452-grand_di_pasta_makaronnye_izdel_spagetti_450g_fl_p_makfa",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-grand-di-pasta-kampanelle-450g/"
+ ],
+ "x22_22": "https://magnit.ru/product/1000237227-dececco_makaronnye_izdeliya_spagetini_0sx0011_spagetini_500g_polietilenovaya_upakovka_24",
+ "x22_24": [
+  "https://magnit.ru/product/1000166512-makarony_barilla_gnezda_fettuchchine_500g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-barilla-farfalle-500g/"
+ ],
+ "extra3a069ea736": "https://magnit.ru/product/1000299639-makarony_gusto_di_roma_spaghettini_spagetti_450g",
+ "extra22a559851b": [
+  "https://magnit.ru/product/3174070007-makarony_shebekinskie_rozhki_450g",
+  "https://myspar.ru/catalog/makarony/makaronnye-izdeliya-shebekinskie-rozhok-polubublik-450g/"
+ ],
+ "extraa228f25fb4": "https://magnit.ru/product/1000151295-granmulino_mak_izd_spiral_gra400g_poli_up_pospelikhinska_20",
+ "extra6cc380585a": "https://myspar.ru/catalog/spetsii-pripravy/priprava-knorr-universalnaya-200g/",
+ "extraf1221b755f": [
+  "https://magnit.ru/product/1000436364-indana_priprava_universalnaya_250g",
+  "https://myspar.ru/catalog/spetsii-pripravy/priprava-indana-universalnaya-vkusnaya-75g/"
+ ]
 };
 
 

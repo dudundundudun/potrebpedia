@@ -80,10 +80,17 @@ function card(p){
 const sellerName=u=>retailerNames[domain(u)]||domain(u);
 const offers=p=>{
  const named=new Map();
- const pages=p.featured?[links[p.url||p.key]]:p.urls;
- for(const u of pages){
-  const name=p.featured?p.shop:sellerName(u);
-  if(!named.has(name))named.set(name,u);
+ if(p.featured){
+  named.set(p.shop,links[p.url||p.key]);
+  for(const u of (p.urls||[])){
+   const name=sellerName(u);
+   if(!named.has(name))named.set(name,u);
+  }
+ }else{
+  for(const u of (p.urls||[])){
+   const name=sellerName(u);
+   if(!named.has(name))named.set(name,u);
+  }
  }
  for(const [name,ids] of Object.entries(mentionedShops)){
   if(ids.split(' ').includes(p.key)&&!named.has(name))named.set(name,null);
@@ -103,7 +110,11 @@ for(const p of goods){
  }else{
   p.images=[];
  }
- if(extraLinks[p.key])p.urls=[...new Set([...p.urls,extraLinks[p.key]])];
+ const extra=extraLinks[p.key];
+ if(extra){
+  const add=Array.isArray(extra)?extra:[extra];
+  p.urls=[...new Set([...(p.urls||[]),...add])];
+ }
  const [label,why,hint]=offerDetails[p.key]||[];
  p.label=label||((p.featured||p.tag==='Есть оговорки')?p.tag:'');
  p.why=why||cookingNotes[p.title]||p.why;
@@ -123,9 +134,17 @@ function atStore(p){
  const offer=shopPrices[p.key]?.[name];
  const item={...p,sellers:p.sellers.filter(s=>s.name===name),priceLabel:'Ориентир обзора'};
  if(offer){
-  const [amount,condition,liters=0.75]=offer;
-  const perLiter=Math.round(amount/liters);
-  Object.assign(item,{hint:"",price:amount,max:null,sortPrice:perLiter,unit:perLiter+' ₽/л',priceLabel:name+' · '+condition});
+  const [amount,condition,qty]=offer;
+  if(p.group==='wine'){
+   const liters=qty||0.75;
+   const perLiter=Math.round(amount/liters);
+   Object.assign(item,{hint:"",price:amount,max:null,sortPrice:perLiter,unit:perLiter+' ₽/л',priceLabel:name+' · '+condition});
+  }else if(p.group==='pasta'&&qty){
+   const perKg=Math.round(amount/qty);
+   Object.assign(item,{hint:"",price:amount,max:null,sortPrice:perKg,unit:perKg+' ₽/кг',priceLabel:name+' · '+condition});
+  }else{
+   Object.assign(item,{hint:"",price:amount,max:null,sortPrice:amount,unit:'',priceLabel:name+' · '+condition});
+  }
  }
  return item;
 }
@@ -325,7 +344,8 @@ function show(product){
  activeDetailProduct=product;
  const p=atStore(product);
  const cur=currentSlide(p);
- const more=p.featured?(p.altTitle?link(p.alt||links[p.key],p.altTitle):''):p.urls.slice(1).map(u=>link(u,domain(u))).join('');
+ const extraFeatured=p.featured?(p.urls||[]).map(u=>link(u,sellerName(u))).join(''):'';
+ const more=p.featured?(p.altTitle?link(p.alt||links[p.key],p.altTitle):'')+extraFeatured:p.urls.slice(1).map(u=>link(u,sellerName(u))).join('');
  const creditHtml=p.images.length?formatCredit(p,cur):'';
  $('#detail').innerHTML=`${detailMedia(p)}<div class="type">${esc(p.type)} · ${esc(p.tag)}</div><h2>${esc(p.title)}</h2>${price(p)}<p>${esc(p.why)}</p>${p.hint?'<p>'+esc(p.hint)+'</p>':''}<strong>Перед покупкой</strong><p>${esc(p.note)}</p>
  ${store.value?outlet(p):''}
