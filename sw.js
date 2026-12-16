@@ -1,8 +1,8 @@
 const prefix = 'potrebpedia-' + self.registration.scope + '-';
-const cacheName = prefix + 'v4';
+const cacheName = prefix + 'v5';
 const files = [
   'index.html', 'catalog.css', 'catalog.js', 'offers.js', 'products.js', 'extended.js',
-  'prompts.html', 'prompts.js', 'ПотребПедия.html', 'offline.js',
+  'prompts.html', 'prompts.js', 'deep_research.html', 'ПотребПедия.html', 'offline.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   ...'aji2.webp gar.webp gr.jpg mil.webp mou.jpg r.png s.jpg set.jpg w.png'.split(' ').map(name => 'photos/' + name)
 ];
