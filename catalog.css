@@ -43,7 +43,8 @@ article,.empty{background:white;border:1px solid var(--line);border-radius:21px;
 .pic{height:232px;width:100%;background:#f1f4f6;overflow:hidden}
 .s .pic,.w .pic{background:#fcf5e9}
 .set .pic,.gr .pic{background:#eff5f0}
-.r .pic{background:#fbf0ed}
+.r .pic,.d_riunite .pic{background:#fbf0ed}
+.d_arione .pic,.d_mossiere .pic{background:#f7f4ea}
 .aji2 .pic{background:#f6f3fa}
 img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .pic img{height:81%;margin-top:22px;transition:scale .22s}
@@ -114,6 +115,7 @@ body:has(dialog[open]){overflow:hidden}
 .thumb svg{width:34px;height:34px;stroke-width:1.35}
 .thumb img{height:75px;width:65px}
 .wine .thumb{color:#97607a;background:#faf0f3}
+.drink .thumb{color:#8a3052;background:#fbf1f5}
 .pasta .thumb{color:#a26923;background:#fff6e8}
 .grinders .thumb{color:#527598;background:#f0f5fb}
 .cost{text-align:right}
@@ -322,3 +324,19 @@ button.zoom{display:block;width:100%}
 @media(max-width:740px),(max-height:540px){
  #photo-price .price-label{display:block;margin:1px 0 0}
 }
+/* Баннер гида «Вино попить» */
+.drink-banner{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:20px 24px;border-radius:20px;background:linear-gradient(108deg,#faf2f5 0%,#f5f8f6 55%,#eaf6f0 100%);border:1px solid #dfd3d8}
+.drink-banner h3{margin:6px 0 5px;font-size:20px;letter-spacing:-.4px;color:var(--ink)}
+.drink-banner p{margin:0;font-size:14.5px;color:#495753;max-width:66ch}
+.db-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:#8a305218;color:#7e2547}
+.db-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.db-actions .buy{padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600}
+.db-sec{padding:11px 15px;border-radius:11px;font-size:14px;font-weight:600;background:white;border:1px solid var(--line);color:var(--ink)}
+.db-sec:hover{border-color:var(--green);color:var(--green)}
+@media(max-width:670px){
+ .nav[href="wine-drink.html"]{font-size:13px}.nav[href="wine-drink.html"] i{display:none}
+ .drink-banner{padding:16px}
+ .db-actions{width:100%}
+ .db-actions>*{flex:1;text-align:center;justify-content:center}
+}
+@media(max-width:440px){.nav[href="wine-drink.html"]{font-size:0}.nav[href="wine-drink.html"] i{display:flex}}

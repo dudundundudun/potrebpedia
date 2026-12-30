@@ -11,6 +11,7 @@ plug:'M6 8h12v4a6 6 0 0 1-12 0zM9 3v5m6-5v5m-3 10v4',
 bowl:'M2 12h20q-2 9-10 9T2 12M6 9V5q2-5 4 0v4m0-3 11-4M10 9l12-3',
 fork:'M3 2v6q0 5 4 5t4-5V2M7 2v20m13 0V2q-5 3-5 12h5',
 wine:'M7 2h10l1 6a6 6 0 1 1-12 0zM6 8h12m-6 7v7m-5 0h10',
+sparkle:'M8 2h8l1 6a5 5 0 1 1-10 0zM12 13v9m-4 0h8M19 3v3m-1.5-1.5h3M5 4v2m-1-1h2',
 salt:'M8 8V4q4-3 8 0v4M7 8h10l3 13H4zM11 5v.1m2-.1v.1',
 sort:'M7 20V4L3 8m14-4v16l4-4',
 arrow:'M5 19 19 5M6 5h13v13',
@@ -22,15 +23,39 @@ let saved=new Set(),group='all',only=false;
 try{saved=new Set(JSON.parse(localStorage.getItem('pp-saved')))}catch{}
 const picks=goods.slice();
 goods.push(...extended);
+if(typeof DRINK_WINES!=='undefined'){
+ for(const w of DRINK_WINES){
+  const item={
+   key:w.key,group:'drink',title:w.title,
+   type:`${w.color} · ${w.sweetness.toLowerCase()} · ${w.bubbles.toLowerCase()} · ${w.abv} · 0,75 л · 18+`,
+   price:w.price,max:w.max,unit:w.price?Math.round(w.price/0.75)+' ₽/л':'',
+   tag:w.tag,why:w.why,note:w.note,
+   urls:w.stores.map(s=>s.url),
+   shop:w.stores[0]?.name||(w.isBenchmark?'Мировой эталон':''),
+   segment:w.color,colors:w.colors||[w.color],bubbles:w.bubbles,abv:w.abv,
+   isBenchmark:!!w.isBenchmark,drinkData:w,featured:!!w.featured
+  };
+  if(w.featured){picks.push(item);if(w.stores[0])links[w.key]=w.stores[0].url;}
+  if(w.photos?.length)morePhotos[w.key]=w.photos;
+  if(w.stores?.length){
+   shopPrices[w.key]=shopPrices[w.key]||{};
+   for(const s of w.stores){
+    const baseName=s.name.split(' · ')[0];
+    if(s.price&&!shopPrices[w.key][baseName])shopPrices[w.key][baseName]=[s.price,s.condition||'ориентир',0.75];
+   }
+  }
+  goods.push(item);
+ }
+}
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ё/g,'е').replace(/[^a-zа-я0-9]/g,'');
-const aliases={chateau:'шато',tamagne:'тамань',merlot:'мерло',chardonnay:'шардоне',sauvignon:'совиньон',cabernet:'каберне',riesling:'рислинг',rkatsiteli:'ркацители',myskhako:'мысхако',gruner:'грюнер',spaghetti:'спагетти',makfa:'макфа',barilla:'барилла',fanagoria:'фанагория',vino:'вино'};
+const aliases={chateau:'шато',tamagne:'тамань',merlot:'мерло',chardonnay:'шардоне',sauvignon:'совиньон',cabernet:'каберне',riesling:'рислинг',rkatsiteli:'ркацители',myskhako:'мысхако',gruner:'грюнер',spaghetti:'спагетти',makfa:'макфа',barilla:'барилла',fanagoria:'фанагория',vino:'вино',moscato:'москато',asti:'асти',lambrusco:'ламбруско',brachetto:'бракетто',vinho:'винью',kindzmarauli:'киндзмараули',tvishi:'твиши',martini:'мартини',mondoro:'мондоро',gancia:'ганча',cinzano:'чинзано',riunite:'риуните',chiarli:'кьярли',gazela:'газела',prunotto:'прунотто',arione:'арионе',vietti:'вьетти',braida:'брайда',frizzante:'жемчужное',сусло:'москато'};
 for(const p of goods){
  p.featured=picks.includes(p);
  p.segment=p.segment||({r:'Красное',w:'Белое',s:'Группа А',gr:'Группа А',mil:'Наборы и серии',set:'Наборы и серии',aji2:'E621',mou:'Универсальные',gar:'До 6 тыс.'})[p.key];
  p.image=p.image||photos[p.key];
  p.sortPrice=p.price;
- if(p.group==='wine'&&p.price){
+ if((p.group==='wine'||p.group==='drink')&&p.price){
   p.sortPrice=null;
   const vol=p.type.match(/([0-9,]+) л/);
   if(vol){
@@ -39,8 +64,8 @@ for(const p of goods){
   }
  }
  if(p.group==='pasta'&&p.featured)p.sortPrice=p.key==='s'?149:125;
- p.query=p.title+' '+({grinders:'мясорубка',wine:'вино '+p.segment,cutlery:'столовые приборы',pasta:'макароны',umami:'приправа'})[p.group];
- p.search=norm([groups[p.group][0],p.title,p.type,p.why,p.shop,p.tag,p.segment,p.title.replaceAll("М","M"),p.title.replaceAll("M","М"),p.key==='s'?'Шебекинские №2':'',p.key==='w'?'Шардоне Совиньон Бианка Платовский':'',p.key==='r'?'Анчелотта':''].join(' '));
+ p.query=p.title+' '+({grinders:'мясорубка',wine:'вино '+p.segment,drink:'вино '+p.segment,cutlery:'столовые приборы',pasta:'макароны',umami:'приправа'})[p.group];
+ p.search=norm([groups[p.group][0],p.title,p.type,p.why,p.shop,p.tag,p.segment,(p.colors||[]).join(' '),p.drinkData?.profile||'',p.drinkData?.grape||'',p.drinkData?.region||'',p.drinkData?.style||'',p.drinkData?'сусло маджари федервайсер бурчак тулбурел штурм':'',p.title.replaceAll("М","M"),p.title.replaceAll("M","М"),p.key==='s'?'Шебекинские №2':'',p.key==='w'?'Шардоне Совиньон Бианка Платовский':'',p.key==='r'?'Анчелотта':''].join(' '));
  for(const [a,b] of Object.entries(aliases)){
   if(p.search.includes(a))p.search+=b;
   else if(p.search.includes(b))p.search+=a;
@@ -80,6 +105,14 @@ function card(p){
 const sellerName=u=>retailerNames[domain(u)]||domain(u);
 const offers=p=>{
  const named=new Map();
+ if(p.drinkData){
+  for(const s of (p.drinkData.stores||[])){
+   const baseName=s.name.split(' · ')[0];
+   if(!named.has(baseName))named.set(baseName,s.url);
+  }
+  if(p.drinkData.isBenchmark&&!named.has('Мировые эталоны'))named.set('Мировые эталоны',null);
+  return Array.from(named,([name,url])=>({name,url}));
+ }
  if(p.featured){
   named.set(p.shop,links[p.url||p.key]);
   for(const u of (p.urls||[])){
@@ -135,7 +168,7 @@ function atStore(p){
  const item={...p,sellers:p.sellers.filter(s=>s.name===name),priceLabel:'Ориентир обзора'};
  if(offer){
   const [amount,condition,qty]=offer;
-  if(p.group==='wine'){
+  if(p.group==='wine'||p.group==='drink'){
    const liters=qty||0.75;
    const perLiter=Math.round(amount/liters);
    Object.assign(item,{hint:"",price:amount,max:null,sortPrice:perLiter,unit:perLiter+' ₽/л',priceLabel:name+' · '+condition});
@@ -188,14 +221,14 @@ function render(){
  $('#count').textContent=saved.size;
  $('#favorites').setAttribute('aria-pressed',only);
  $('#filters').innerHTML=Object.entries(groups).map(([id,[name,i]])=>`<button data-group="${id}" aria-pressed="${id===group}">${icon(i)}${name}<span>${counts[id]}</span></button>`).join('');
- wine.hidden=group!=='wine';
+ wine.hidden=group!=='wine'&&group!=='drink';
  const words=q.value.trim().split(/\s+/).map(norm);
- let rows=goods.filter(p=>(group==='all'||group===p.group)&&(!only||saved.has(p.key))&&words.every(w=>p.search.includes(w))&&(!wine.value||p.segment===wine.value)&&(!mode.value||({picks:p.featured,warn:p.tag==='Есть оговорки',price:p.price,photos:p.image})[mode.value]));
+ let rows=goods.filter(p=>(group==='all'||group===p.group)&&(!only||saved.has(p.key))&&words.every(w=>p.search.includes(w))&&(!wine.value||p.segment===wine.value||(p.colors&&p.colors.includes(wine.value)))&&(!mode.value||({picks:p.featured,warn:p.tag==='Есть оговорки',price:p.price,photos:p.image})[mode.value]));
  const options=storeOptions(rows);
  store.innerHTML=options;
  store.classList.toggle('chosen',!!selected);
  if(selected)rows=rows.filter(p=>matchesStore(p,selected)).map(atStore);
- const unit=group==='wine'?'л':group==='pasta'?'кг':'';
+ const unit=(group==='wine'||group==='drink')?'л':group==='pasta'?'кг':'';
  order.options[1].text=unit?'Дешевле за '+unit:'Сначала дешевле';
  order.options[2].text=unit?'Дороже за '+unit:'Сначала дороже';
  const sortBy=unit?'sortPrice':'price';
@@ -206,7 +239,8 @@ function render(){
  const list=compact?rows:rows.filter(p=>!p.featured);
  const heading=selected?esc(selected):cards.length?'Другие товары из исследований':'Товары из исследований';
  const info=selected?'По данным исследований за декабрь 2026. Цены с пометкой «Ориентир обзора» могут относиться к другой сети. Наличие в конкретном магазине не проверено.':'Магазины и цены указаны на дату исследования. Проверьте наличие и условия акции перед покупкой.';
- grid.innerHTML=cards.map(card).join('')+(list.length?`<div class="listhead"><h2>${heading} · ${list.length}</h2><label class="store-picker">${icon('shop')}<select id="list-store" aria-label="Магазин в списке товаров">${options}</select></label><small>${info}</small></div><div class="entries">${list.map(row).join('')}</div>`:'');
+ const drinkBanner=group==='drink'?`<section class="drink-banner"><div><span class="db-badge">18+ · Гид и подборщик</span><h3>Не знаете, какую бутылку взять? Пройдите 3-шаговый квиз!</h3><p>Полный гид по молодому суслу (Маджари, Федервайсер, Бурчак), сравнение с обычным вином, осенний календарь, чек-лист у полки и фильтры по газации.</p></div><div class="db-actions"><a class="buy" href="wine-drink.html#quiz">Подобрать за 3 шага ${icon('arrow')}</a><a class="db-sec" href="wine-drink.html">Открыть полный гид</a></div></section>`:'';
+ grid.innerHTML=drinkBanner+cards.map(card).join('')+(list.length?`<div class="listhead"><h2>${heading} · ${list.length}</h2><label class="store-picker">${icon('shop')}<select id="list-store" aria-label="Магазин в списке товаров">${options}</select></label><small>${info}</small></div><div class="entries">${list.map(row).join('')}</div>`:'');
  if(cards.length&&list.length)$('#status').insertAdjacentHTML('beforeend','<button data-jump>К списку ↓</button>');
  if(!rows.length)grid.innerHTML=`<section class="empty">${only&&!saved.size?'Нажмите на закладку в карточке, чтобы сохранить товар.':'Товаров не нашлось. Попробуйте другую категорию или запрос.'}</section>`;
 }
@@ -344,13 +378,13 @@ function show(product){
  activeDetailProduct=product;
  const p=atStore(product);
  const cur=currentSlide(p);
- const extraFeatured=p.featured?(p.urls||[]).map(u=>link(u,sellerName(u))).join(''):'';
+ const extraFeatured=p.featured?(p.drinkData?p.urls.slice(1):(p.urls||[])).map(u=>link(u,sellerName(u))).join(''):'';
  const more=p.featured?(p.altTitle?link(p.alt||links[p.key],p.altTitle):'')+extraFeatured:p.urls.slice(1).map(u=>link(u,sellerName(u))).join('');
  const creditHtml=p.images.length?formatCredit(p,cur):'';
  $('#detail').innerHTML=`${detailMedia(p)}<div class="type">${esc(p.type)} · ${esc(p.tag)}</div><h2>${esc(p.title)}</h2>${price(p)}<p>${esc(p.why)}</p>${p.hint?'<p>'+esc(p.hint)+'</p>':''}<strong>Перед покупкой</strong><p>${esc(p.note)}</p>
  ${store.value?outlet(p):''}
  <div class="actions">${store.value?'':shop(p)+more}${!p.image?link('https://yandex.ru/images/search?text='+encodeURIComponent(p.query),'Поиск фото'):''}</div>
- <p><a href="ПотребПедия.html#${p.group}${p.brief?'/brief':''}">${icon('book')} Читать исследование →</a></p>
+ <p><a href="ПотребПедия.html#${p.group}${p.brief?'/brief':''}">${icon('book')} Читать исследование →</a>${p.group==='drink'?` &nbsp;·&nbsp; <a href="wine-drink.html#quiz">${icon('sparkle')} Подобрать в гиде →</a>`:''}</p>
  <small id="detail-credit">${creditHtml?creditHtml+' · ':''}Москва, декабрь 2026</small>`;
  dialog.showModal();dialog.scrollTop=0;
 }
@@ -421,4 +455,5 @@ document.addEventListener('keydown',e=>{
  }
  if(e.key==='/'&&!dialog.open&&!viewer.open&&document.activeElement!==q){e.preventDefault();q.focus()}
 });
+if(location.hash&&groups[location.hash.slice(1)])group=location.hash.slice(1);
 render();

@@ -11,6 +11,7 @@
 <a class="brand" href="index.html"><svg viewBox="0 0 40 42" width="38" fill="none"><path d="M12 16V10a8 8 0 0116 0v6" stroke="#087858" stroke-width="3.5"/><path d="M4 11H36L39 35Q39 40 34 40H6Q1 40 1 35Z" fill="#087858"/><path d="M12 25l6 6 11-12" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ПотребПедия</a>
 <label class="search"><i data-i="search"></i><input id="query" type="search" placeholder="Поиск товаров и категорий" aria-label="Поиск товаров и категорий"><kbd>/</kbd></label>
 <a class="nav" aria-label="Исследования" href="ПотребПедия.html#home"><i data-i="book"></i>Исследования</a>
+<a class="nav" aria-label="Гид по вину" href="wine-drink.html"><i data-i="sparkle"></i>Гид по вину</a>
 <a class="nav" href="prompts.html" aria-label="Промпты"><i data-i="prompt"></i>Промпты</a>
 <button class="nav" id="favorites" aria-label="Избранное" aria-pressed="false"><i data-i="save"></i>Избранное <b id="count">0</b></button>
 </div></header>
@@ -41,7 +42,7 @@
 <div class="layout"><aside><nav aria-label="Категории каталога"><h2>Категории</h2><div id="filters"></div></nav></aside>
 <div class="results"><div class="tools"><select id="category" aria-label="Категории каталога"></select><label class="sort"><i data-i="sort"></i><select id="order" aria-label="Сортировка"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></label>
 <div class="refine"><select id="mode" aria-label="Отбор товаров"><option value="">Все позиции</option><option value="picks">Короткий список</option><option value="price">С ценой</option><option value="photos">С фотографией</option><option value="warn">Есть оговорки</option></select>
-<select id="wine" aria-label="Цвет вина" hidden><option value="">Любое вино</option><option>Красное</option><option>Белое</option><option>Другое</option></select>
+<select id="wine" aria-label="Цвет вина" hidden><option value="">Любое вино</option><option>Красное</option><option>Белое</option><option>Розовое</option><option>Другое</option></select>
 <select id="store" aria-label="Магазин"></select>
 <div id="status" aria-live="polite"></div></div></div><div id="grid"></div></div></div>
 <footer>Цены округлены. Проверьте стоимость и наличие у продавца. <a href="ПотребПедия.html#home">Все исследования →</a></footer>
@@ -66,4 +67,4 @@
   <small id="photo-credit"></small>
  </div>
 </dialog>
-<script src="products.js"></script><script src="extended.js"></script><script src="offers.js"></script><script src="catalog.js"></script></html>
+<script src="products.js"></script><script src="extended.js"></script><script src="drink_wines.js"></script><script src="offers.js"></script><script src="catalog.js"></script></html>

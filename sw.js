@@ -1,10 +1,10 @@
 const prefix = 'potrebpedia-' + self.registration.scope + '-';
-const cacheName = prefix + 'v5';
+const cacheName = prefix + 'v6';
 const files = [
-  'index.html', 'catalog.css', 'catalog.js', 'offers.js', 'products.js', 'extended.js',
-  'prompts.html', 'prompts.js', 'deep_research.html', 'ПотребПедия.html', 'offline.js',
+  'index.html', 'catalog.css', 'catalog.js', 'offers.js', 'products.js', 'extended.js', 'drink_wines.js',
+  'wine-drink.html', 'prompts.html', 'prompts.js', 'deep_research.html', 'ПотребПедия.html', 'offline.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
-  ...'aji2.webp gar.webp gr.jpg mil.webp mou.jpg r.png s.jpg set.jpg w.png'.split(' ').map(name => 'photos/' + name)
+  ...'aji2.webp gar.webp gr.jpg mil.webp mou.jpg r.png s.jpg set.jpg w.png d_arione.webp d_mossiere.webp d_riunite.webp'.split(' ').map(name => 'photos/' + name)
 ];
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);

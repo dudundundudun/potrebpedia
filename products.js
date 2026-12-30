@@ -1,5 +1,5 @@
 const groups={
- all:['Все товары','grid'], grinders:['Мясорубки','plug'], pasta:['Макароны','bowl'],cutlery:['Столовые приборы','fork'],wine:['Вино для готовки','wine'],umami:['Умами','salt']
+ all:['Все товары','grid'], grinders:['Мясорубки','plug'], pasta:['Макароны','bowl'],cutlery:['Столовые приборы','fork'],wine:['Вино для готовки','wine'],drink:['Вино попить','sparkle'],umami:['Умами','salt']
 };
 const goods=[
 {key:'mou',group:'grinders',title:'Moulinex HV4 ME472832',type:'Электромясорубка',price:8500,max:11000,tag:'Цена / качество',why:'Металлическое соединение шнека и три насадки для овощей. Одна покупка для фарша и салатов.',note:'Если нужны только котлеты пару раз в месяц, дешевле взять GARLYN. У Moulinex в исследовании отмечена производительность до 2,3 кг/мин.',shop:'Moulinex'},
