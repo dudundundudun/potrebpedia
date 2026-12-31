@@ -1044,18 +1044,18 @@
     <section class="hero">
       <div>
         <div class="hero-badges">
-          <span class="badge badge-berry">Вино чисто выпить · 28 проверенных позиций</span>
+          <span class="badge badge-berry">Вино чисто выпить · 50 проверенных позиций</span>
           <span class="badge badge-green">5–9,5% и природно-полусладкие</span>
           <span class="badge badge-age">18+</span>
         </div>
         <h1>Молодое и лёгкое вино: вкус <span>живого виноградного сока</span></h1>
         <p class="hero-lead">
           Полный гид по феномену недобродившего сусла и его лучшим магазинным аналогам в России:
-          от 5%-ного <strong>Moscato d'Asti</strong> и ягодного <strong>Lambrusco</strong> до португальского <strong>Vinho Verde</strong> и грузинских природно-полусладких вин.
+          от 5%-ного <strong>Moscato d'Asti</strong> и красного <strong>Brachetto / Lambrusco</strong> до португальского <strong>Vinho Verde</strong> и тихих полусладких вин в Пятёрочке, Евроспаре, Перекрёстке, Магните и К&amp;Б.
         </p>
         <div class="hero-cta">
           <a class="btn-primary" href="#quiz">Подобрать бутылку за 3 шага ↓</a>
-          <a class="btn-secondary" href="#catalog">Смотреть все 28 вин</a>
+          <a class="btn-secondary" href="#catalog">Смотреть все 50 вин</a>
         </div>
         <div class="toc-strip" aria-label="Навигация по разделам">
           <a class="toc-chip" href="#history">История сусла</a>
@@ -1257,10 +1257,10 @@
     <section class="guide-sec" id="catalog">
       <div class="sec-head">
         <span class="sec-kicker">Раздел 4 · Что и где купить в России</span>
-        <h2>Расширенный каталог: 28 проверенных вин с фото</h2>
+        <h2>Расширенный каталог: 50 проверенных вин с фото</h2>
         <p>
-          Все 10 базовых позиций российских сетей, 6 мировых эталонов стиля и 12 дополнительных проверенных находок
-          (Martini / Mondoro / Gancia / Cinzano Asti, Chiarli, португальские Vinho Verde, природно-полусладкие Киндзмараули и Твиши, немецкий Рислинг Kabinett).
+          От 5%-ного жемчужного <strong>Moscato d'Asti</strong> (Castello del Poggio, Patrizi, Bosio, Arione) и красного <strong>Brachetto 6,5%</strong>
+          до сладких <strong>Asti / Moscato</strong>, ягодных <strong>Lambrusco</strong>, розового <strong>Platino Pink</strong>, тихих <strong>Tall Horse / Liebfraumilch / Киндзмараули</strong> и португальских <strong>Vinho Verde</strong> в Евроспаре, Пятёрочке, Перекрёстке, Магните, К&amp;Б, ВинЛабе, Ленте, Бристоле и Ароматном Мире — плюс 6 мировых эталонов.
           Нажмите на фото любой бутылки, чтобы рассмотреть этикетку крупно.
         </p>
       </div>
@@ -1520,12 +1520,15 @@
           title: "Шаг 3 из 3: в какой магазин удобнее зайти?",
           key: "store",
           options: [
+            { value: "Пятёрочка", label: "Пятёрочка" },
+            { value: "Евроспар (SPAR)", label: "Евроспар (SPAR)" },
             { value: "Перекрёсток", label: "Перекрёсток" },
             { value: "Магнит", label: "Магнит" },
-            { value: "Пятёрочка", label: "Пятёрочка" },
             { value: "Красное&Белое", label: "Красное&Белое" },
             { value: "ВинЛаб", label: "ВинЛаб" },
             { value: "Ароматный Мир", label: "Ароматный Мир" },
+            { value: "Лента", label: "Лента" },
+            { value: "Бристоль", label: "Бристоль" },
             { value: "Любой", label: "Любой магазин" }
           ]
         }
@@ -1618,6 +1621,7 @@
             <div class="quiz-results-grid">
               ${picks.map(({ w, storeMatch }) => {
                 const chosenStore = (quizState.store !== "Любой" && w.stores.find((s) => s.name.split(" · ")[0] === quizState.store)) || w.stores[0];
+                const pickPrice = (quizState.store !== "Любой" && chosenStore?.price) || w.price;
                 const fb = bottleFallbackDataUri(w.color);
                 const reasonBits = [];
                 if (storeMatch && quizState.store !== "Любой") reasonBits.push(`есть в «${quizState.store}»`);
@@ -1632,7 +1636,7 @@
                     <div>
                       <div class="qp-meta">${esc(w.color)} · ${esc(w.sweetness)} · ${esc(w.abv)}</div>
                       <h4>${esc(w.title)}</h4>
-                      <div class="qp-price">${w.price ? `~${money(w.price)} ₽` : "По запросу"}</div>
+                      <div class="qp-price">${pickPrice ? `~${money(pickPrice)} ₽` : "По запросу"}</div>
                       <p class="qp-reason"><strong>Почему подходит:</strong> ${esc(reasonBits.join(", "))}. ${esc(w.why)}</p>
                       ${chosenStore ? `<a class="btn-shop" target="_blank" rel="noopener noreferrer" href="${esc(chosenStore.url)}">Открыть в ${esc(chosenStore.name.split(" · ")[0])} ↗</a>` : ""}
                     </div>
@@ -1672,7 +1676,7 @@
       const slideIdxMap = new Map();
 
       const COLOR_OPTS = ["Все", "Белое", "Красное", "Розовое"];
-      const STORE_OPTS = ["Все", "Перекрёсток", "Магнит", "Пятёрочка", "Красное&Белое", "ВинЛаб", "Ароматный Мир", "Мировые эталоны"];
+      const STORE_OPTS = ["Все", "Пятёрочка", "Евроспар (SPAR)", "Перекрёсток", "Магнит", "Красное&Белое", "ВинЛаб", "Ароматный Мир", "Лента", "Бристоль", "Мировые эталоны"];
       const BUBBLE_OPTS = ["Все", "Игристое", "Тихое"];
 
       function renderFilterRow(containerId, labelText, opts, stateKey) {
@@ -1731,12 +1735,20 @@
           const tagCls = w.isBenchmark && !w.stores.length ? "bench" : (!w.isMandatory ? "new" : "");
           const perL = w.price ? `${money(Math.round(w.price / 0.75))} ₽/л` : "";
 
+          const activeStore = catState.store !== "Все" && catState.store !== "Мировые эталоны" ? catState.store : "";
+          const orderedStores = activeStore
+            ? w.stores.slice().sort((a, b) => Number(b.name.split(" · ")[0] === activeStore) - Number(a.name.split(" · ")[0] === activeStore))
+            : w.stores;
+          const displayPrice = (activeStore && orderedStores[0]?.price) || w.price;
+          const displayMax = activeStore ? null : w.max;
+          const displayPerL = displayPrice ? `${money(Math.round(displayPrice / 0.75))} ₽/л` : "";
+
           const storeBadges = w.stores.length
-            ? w.stores.map((s) => `<span class="store-badge">${esc(s.name.split(" · ")[0])}</span>`).filter((v, i, a) => a.indexOf(v) === i).join("")
+            ? orderedStores.map((s) => `<span class="store-badge">${esc(s.name.split(" · ")[0])}</span>`).filter((v, i, a) => a.indexOf(v) === i).join("")
             : `<span class="store-badge bench">Мировой эталон</span>`;
 
-          const shopBtns = w.stores.length
-            ? w.stores.slice(0, 2).map((s, idx) => `<a class="btn-shop ${idx > 0 ? "alt" : ""}" target="_blank" rel="noopener noreferrer" href="${esc(s.url)}">${idx === 0 ? "Открыть в " : ""}${esc(s.name)} ↗</a>`).join("")
+          const shopBtns = orderedStores.length
+            ? orderedStores.slice(0, 2).map((s, idx) => `<a class="btn-shop ${idx > 0 ? "alt" : ""}" target="_blank" rel="noopener noreferrer" href="${esc(s.url)}">${idx === 0 ? "Открыть в " : ""}${esc(s.name)} ↗</a>`).join("")
             : `<a class="btn-shop alt" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/search/?text=${encodeURIComponent(w.title + " купить вино")}">Найти в бутиках ↗</a>`;
 
           const dots = w.photos.length > 1
@@ -1761,7 +1773,7 @@
                 <div class="wine-note">${esc(w.why)}</div>
                 <div class="wine-foot">
                   <div class="price-store-row">
-                    <div class="wine-price">${w.price ? `~${money(w.price)}${w.max ? "–" + money(w.max) : ""} ₽<small>${perL}</small>` : `<span style="font-size:15px;color:var(--berry)">Эталон стиля</span>`}</div>
+                    <div class="wine-price">${displayPrice ? `~${money(displayPrice)}${displayMax ? "–" + money(displayMax) : ""} ₽<small>${displayPerL}</small>` : `<span style="font-size:15px;color:var(--berry)">Эталон стиля</span>`}</div>
                     <div class="store-badges">${storeBadges}</div>
                   </div>
                   <div class="card-btns">${shopBtns}</div>

@@ -6,7 +6,7 @@ const retailerNames = {
  'market.yandex.ru':'Яндекс Маркет','lavka.yandex.ru':'Яндекс Лавка','vkusvill.ru':'ВкусВилл',
  'chizhik.club':'Чижик','amwine.ru':'Ароматный Мир','korshop.ru':'KorShop','mirlozhek.ru':'Мир ложек',
  'pro-food.su':'ProFood','molecmag.ru':'Molecularmeal','chateautamagne.ru':'Шато Тамань · производитель',
- 'alkogolikam.ru':'Пятёрочка','vinofan.ru':'Магнит (обзор)'
+ 'alkogolikam.ru':'Пятёрочка','vinofan.ru':'Магнит (обзор)','bristol.ru':'Бристоль','winestyle.ru':'WineStyle'
 };
 const mentionedShops={
  'Лента':'extrac465d8682e b10_3 b10_4 b11_3 b11_4 extrae336f0e002 extrad9bf7bf87c extraca628d9364 extrabef1765d46 extraf1a7c3e08e extra0413bb67bf extracb371755b5 extra9742f34c2b extrab31ce48b39 extra163a4402de x10_3 x10_4',
